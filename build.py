@@ -120,8 +120,14 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+def shown_note(note):
+    # Dean, Dec 6 2026: sold or owned paintings say so plainly
+    return "(Private collection - not available)" if note == "Private collection" else note
+
+
 def card(i, item, gallery):
     src, title, size, note = item
+    note = shown_note(note)
     label = " &middot; ".join(x for x in [esc(size) + " in." if size else "", esc(note)] if x)
     return (f'<figure class="work"><button class="frame" data-i="{i}" aria-label="View {esc(title)} larger">'
             f'<img src="img/{src}" alt="{esc(title)}, painting by Dean Carnegie" loading="lazy"></button>'
@@ -138,7 +144,7 @@ def build():
             src = item[0]
             shutil.copy2(os.path.join(SRC, "img", src), os.path.join(HERE, "img", src))
             cards.append(card(len(order), item, key))
-            order.append({"src": "img/" + src, "title": item[1], "meta": " · ".join(x for x in [item[2] + " in." if item[2] else "", item[3]] if x)})
+            order.append({"src": "img/" + src, "title": item[1], "meta": " · ".join(x for x in [item[2] + " in." if item[2] else "", shown_note(item[3])] if x)})
         sections.append(f'<section class="gallery" id="{key}"><div class="wrap"><h2>{name}</h2>'
                         f'<p class="note">{text}</p><div class="wall">{"".join(cards)}</div></div></section>')
     shutil.copy2(os.path.join(SRC, "img", "MagicArt-hhpaint4.jpg"), os.path.join(HERE, "img", "share.jpg"))
