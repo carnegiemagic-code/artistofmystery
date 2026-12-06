@@ -6,7 +6,7 @@ their titles and Dean's own gallery notes came across. Its own look on purpose (
 
 Run:  python3 build.py   (copies images from ../artistofmystery-src/img and writes the pages)
 Edit the words in INTRO / GALLERIES below. Edit painting titles in PAINTINGS.
-House rules: no em dashes, no prices.
+House rules: no em dashes. Prices: only the "Prints start at $45 for an 8 x 10" line in the hero notice (Dean, Dec 6 2026); no other prices.
 """
 import html
 import json
@@ -185,8 +185,8 @@ def build():
       usually focus on the world of magic and the people who made it, with the occasional
       detour somewhere else entirely. Around a hundred paintings so far, most of them magicians.
       Here are {count} of them.</p>
-      <p class="notice"><strong>Now available:</strong> original paintings and prints, including a signed, numbered
-      edition of only 10 of the Cardini from the covers of <em>Elan</em> and <em>MAGIC</em> magazines.
+      <p class="notice"><strong>Now available:</strong> original paintings and prints. Prints start at $45 for an 8 x 10,
+      and there is a signed, numbered edition of only 10 of the Cardini from the covers of <em>Elan</em> and <em>MAGIC</em> magazines.
       To order or ask about a piece, email <a href="mailto:{EMAIL}?subject=Paintings%20and%20prints">{EMAIL}</a>.</p>
     </div>
     <img class="hero-img" src="img/MagicArt-hhpaint4.jpg" alt="Houdini, Purple, painting by Dean Carnegie">
