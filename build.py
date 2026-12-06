@@ -128,7 +128,8 @@ def shown_note(note):
 def card(i, item, gallery):
     src, title, size, note = item
     note = shown_note(note)
-    label = " &middot; ".join(x for x in [esc(size) + " in." if size else "", esc(note)] if x)
+    shown = f'<span class="pc">{esc(note)}</span>' if note.startswith("(Private collection") else esc(note)
+    label = " &middot; ".join(x for x in [esc(size) + " in." if size else "", shown] if x)
     return (f'<figure class="work"><button class="frame" data-i="{i}" aria-label="View {esc(title)} larger">'
             f'<img src="img/{src}" alt="{esc(title)}, painting by Dean Carnegie" loading="lazy"></button>'
             f'<figcaption><span class="t">{esc(title)}</span>'

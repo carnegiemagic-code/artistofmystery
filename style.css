@@ -81,3 +81,4 @@ h3 { font-size: 1.5rem; }
 .notice { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--gold); border-left: 4px solid var(--gold); background: rgba(201, 164, 92, .10); color: var(--ink); font-size: 1.05rem; max-width: 36em; }
 .notice strong { color: var(--gold); }
 .notice a { word-break: break-all; }
+.pc { color: #ff8f80; font-weight: 600; }
