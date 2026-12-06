@@ -185,6 +185,9 @@ def build():
       usually focus on the world of magic and the people who made it, with the occasional
       detour somewhere else entirely. Around a hundred paintings so far, most of them magicians.
       Here are {count} of them.</p>
+      <p class="notice"><strong>Now available:</strong> original paintings and prints, including a signed, numbered
+      edition of only 10 of the Cardini from the covers of <em>Elan</em> and <em>MAGIC</em> magazines.
+      To order or ask about a piece, email <a href="mailto:{EMAIL}?subject=Paintings%20and%20prints">{EMAIL}</a>.</p>
     </div>
     <img class="hero-img" src="img/MagicArt-hhpaint4.jpg" alt="Houdini, Purple, painting by Dean Carnegie">
   </div>
