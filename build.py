@@ -94,7 +94,7 @@ PAINTINGS = {
         ("art2-bouquet-blue-glass.jpg", "Bouquet In Blue Glass", "16 x 20", ""),
         ("art2-ball-of-flowers.jpg", "Ball of Flowers", "", ""),
         ("art2-IMG_0178_2.jpg", "Winter", "", "Private collection"),
-        ("art2-abstractdac.jpg", "Abstract", "", ""),
+        ("art2-abstractdac.jpg", "Lost In the Art", "", ""),
         ("art2-beforeafter.jpg", "Fishbowl", "", ""),
         ("NewArt-IMG_1030a.jpg", "Butterfly", "", ""),
     ],
