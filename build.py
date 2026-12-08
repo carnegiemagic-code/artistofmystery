@@ -68,7 +68,7 @@ PAINTINGS = {
         ("MagicArt-pt-2026.jpg", "P&T 2026 Update", "", ""),
         ("MagicArt-c-angel.jpg", "Criss Angel", "16 x 20", ""),
         ("MagicArt-criss-angel-2.jpg", "Criss Angel 2", "", ""),
-        ("MagicArt-ballv.jpg", "Ball Vase", "11 x 14", "Private collection"),
+        ("MagicArt-ballv.jpg", "Ball Vase", "11 x 14", ""),
         ("MagicArt-IMG_1098.jpg", "Matisse Vase", "11 x 14", "Private collection"),
         ("MagicArt-IMG_1099.jpg", "Matisse Split Vase", "11 x 14", ""),
         ("MagicArt-dachula.jpg", "Carnegie", "", "Not for sale"),
