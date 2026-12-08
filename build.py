@@ -75,7 +75,7 @@ PAINTINGS = {
         ("MagicArt-straitjacket.jpg", "Carnegie Steel Straitjacket", "", ""),
     ],
     "hats": [
-        ("Hats-houdinihat1.jpg", "Houdini", "", ""),
+        ("Hats-houdinihat1.jpg", "Houdini", "", "Private collection"),
         ("Hats-IMG_0013.jpg", "Kellar", "", ""),
         ("Hats-blackstonesmall.jpg", "Harry Blackstone Sr.", "", ""),
         ("Hats-hermannsmall.jpg", "Alexander Herrmann", "", ""),
