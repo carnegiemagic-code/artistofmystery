@@ -115,6 +115,20 @@ GALLERIES = [
      "painted when he was in high school. The Ukraine Girl is the first in a series."),
 ]
 
+# Painting videos (Dean, Dec 11 2026). The Videos page and its menu link appear only once this list has an entry.
+# Each entry is ONE of:
+#   {"file": "cardini.mp4", "title": "...", "painting": "MagicArt-cardinismall.jpg", "note": "..."}
+#       file = an MP4 in ../artistofmystery-src/video/ (shrink big phone videos first; GitHub limit is 100MB a file)
+#   {"youtube": "dQw4w9WgXcQ", "title": "...", "painting": "...", "note": "..."}
+#       youtube = the code after watch?v= in the YouTube link (best for long videos)
+# "painting" (optional) = the image file name from PAINTINGS above; it links the video and the painting both ways.
+VIDEOS = [
+]
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -130,10 +144,19 @@ def card(i, item, gallery):
     note = shown_note(note)
     shown = f'<span class="pc">{esc(note)}</span>' if note.startswith("(Private collection") else esc(note)
     label = " &middot; ".join(x for x in [esc(size) + " in." if size else "", shown] if x)
-    return (f'<figure class="work"><button class="frame" data-i="{i}" aria-label="View {esc(title)} larger">'
+    vid = next((v for v in VIDEOS if v.get("painting") == src), None)
+    if vid:
+        label += (" &middot; " if label else "") + f'<a class="vlink" href="videos.html#{slug(vid["title"])}">&#9654; Watch the video</a>'
+    return (f'<figure class="work" id="{esc(src)}"><button class="frame" data-i="{i}" aria-label="View {esc(title)} larger">'
             f'<img src="img/{src}" alt="{esc(title)}, painting by Dean Carnegie" loading="lazy"></button>'
             f'<figcaption><span class="t">{esc(title)}</span>'
             + (f'<span class="m">{label}</span>' if label else "") + "</figcaption></figure>")
+
+
+def nav():
+    v = '<a href="videos.html">Videos</a>' if VIDEOS else ""
+    return ('<nav aria-label="Galleries"><a href="./#magic">The Art of Magic</a><a href="./#hats">Magic Hats</a>'
+            f'<a href="./#beyond">Beyond Magic</a>{v}<a href="./#about">About</a></nav>')
 
 
 def build():
@@ -179,7 +202,7 @@ def build():
 <header class="top">
   <div class="wrap bar">
     <a class="mark" href="./">Dean Carnegie<span>The Artist of Mystery</span></a>
-    <nav aria-label="Galleries"><a href="#magic">The Art of Magic</a><a href="#hats">Magic Hats</a><a href="#beyond">Beyond Magic</a><a href="#about">About</a></nav>
+    {nav()}
   </div>
 </header>
 <main>
@@ -273,10 +296,82 @@ document.addEventListener('keydown', e => {{
                     f'<meta http-equiv="refresh" content="0; url={target}"><a href="{target}">Continue</a>')
     with open(os.path.join(HERE, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                f'<url><loc>{SITE}</loc></url></urlset>\n')
+                f'<url><loc>{SITE}</loc></url>' + (f'<url><loc>{SITE}videos.html</loc></url>' if VIDEOS else "") + '</urlset>\n')
+    build_videos()
     with open(os.path.join(HERE, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     print(f"built: {count} paintings")
+
+
+def build_videos():
+    out = os.path.join(HERE, "videos.html")
+    if not VIDEOS:
+        if os.path.exists(out):
+            os.remove(out)
+        return
+    titles = {it[0]: it[1] for items in PAINTINGS.values() for it in items}
+    os.makedirs(os.path.join(HERE, "video"), exist_ok=True)
+    cards = []
+    for v in VIDEOS:
+        sid = slug(v["title"])
+        poster = f'img/{v["painting"]}' if v.get("painting") else ""
+        if v.get("youtube"):
+            player = (f'<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/{esc(v["youtube"])}" '
+                      f'title="{esc(v["title"])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
+                      'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>')
+        else:
+            shutil.copy2(os.path.join(SRC, "video", v["file"]), os.path.join(HERE, "video", v["file"]))
+            player = (f'<video controls playsinline preload="metadata"' + (f' poster="{poster}"' if poster else "")
+                      + f' aria-label="{esc(v["title"])}"><source src="video/{esc(v["file"])}" type="video/mp4"></video>')
+        extra = ""
+        if v.get("painting") in titles:
+            extra = f'<a href="./#{v["painting"]}">See the painting: {esc(titles[v["painting"]])}</a>'
+        note = f'<p>{esc(v["note"])}</p>' if v.get("note") else ""
+        cards.append(f'<article class="vid" id="{sid}">{player}<div class="vcap"><h3>{esc(v["title"])}</h3>{note}{extra}</div></article>')
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos | Dean Carnegie Paintings</title>
+<meta name="description" content="Watch Dean Carnegie, the Artist of Mystery, paint the great magicians.">
+<link rel="canonical" href="{SITE}videos.html">
+<meta property="og:title" content="Videos | Dean Carnegie Paintings">
+<meta property="og:description" content="Watch Dean Carnegie paint the great magicians.">
+<meta property="og:image" content="{SITE}img/share.jpg">
+<meta property="og:url" content="{SITE}videos.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="mark" href="./">Dean Carnegie<span>The Artist of Mystery</span></a>
+    {nav()}
+  </div>
+</header>
+<main>
+<section class="gallery videos">
+  <div class="wrap">
+    <p class="eyebrow">Videos</p>
+    <h1>Watch the paintings come to life</h1>
+    <p class="note">Short videos of Dean at work, and the stories behind the paintings.
+    To ask about a painting or a print, email <a href="mailto:{EMAIL}?subject=Paintings%20and%20prints">{EMAIL}</a>.</p>
+    <div class="vids">{"".join(cards)}</div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">&copy; DAC Productions. All paintings, images and videos &copy; Dean Carnegie. No reproduction without permission.</div></footer>
+</body>
+</html>
+"""
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(page)
+    print(f"built: {len(VIDEOS)} videos")
 
 
 if __name__ == "__main__":
