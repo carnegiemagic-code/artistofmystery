@@ -123,6 +123,7 @@ GALLERIES = [
 #       youtube = the code after watch?v= in the YouTube link (best for long videos)
 # "painting" (optional) = the image file name from PAINTINGS above; it links the video and the painting both ways.
 VIDEOS = [
+    {"file": "blackstone-profile.mp4", "title": "Blackstone, Profile", "painting": "MagicArt-blackst.jpg"},
     {"file": "richiardi.mp4", "title": "Richiardi", "painting": "MagicArt-rich.jpg"},
     {"file": "houdini-profile.mp4", "title": "Houdini in Chains", "painting": "MagicArt-IMG_0382.jpg"},
     {"file": "herrmann.mp4", "title": "Herrmann and the Devil", "painting": "MagicArt-herrmanndevil.jpg"},
