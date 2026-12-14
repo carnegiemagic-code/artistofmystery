@@ -327,6 +327,12 @@ def build_videos():
                       'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>')
         else:
             shutil.copy2(os.path.join(SRC, "video", v["file"]), os.path.join(HERE, "video", v["file"]))
+            # Dean, Dec 13 2026: cover picture = a frame of him holding the painting, not the painting alone.
+            # Drop a .jpg with the video's name next to it in ../artistofmystery-src/video/ and it is used.
+            still = os.path.splitext(v["file"])[0] + ".jpg"
+            if os.path.exists(os.path.join(SRC, "video", still)):
+                shutil.copy2(os.path.join(SRC, "video", still), os.path.join(HERE, "video", still))
+                poster = f"video/{still}"
             player = (f'<video controls playsinline preload="metadata"' + (f' poster="{poster}"' if poster else "")
                       + f' aria-label="{esc(v["title"])}"><source src="video/{esc(v["file"])}" type="video/mp4"></video>')
         extra = ""
