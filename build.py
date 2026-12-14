@@ -123,6 +123,12 @@ GALLERIES = [
 #       youtube = the code after watch?v= in the YouTube link (best for long videos)
 # "painting" (optional) = the image file name from PAINTINGS above; it links the video and the painting both ways.
 VIDEOS = [
+    {"file": "houdini-profile.mp4", "title": "Houdini in Chains", "painting": "MagicArt-IMG_0382.jpg"},
+    {"file": "herrmann.mp4", "title": "Herrmann and the Devil", "painting": "MagicArt-herrmanndevil.jpg"},
+    {"file": "cardini.mp4", "title": "Cardini", "painting": "MagicArt-cardinismall.jpg"},
+    {"file": "dante-no-cigar.mp4", "title": "Dante, No Cigar!", "painting": "MagicArt-IMG_0949.jpg"},
+    {"file": "cesareo-paintings.mp4", "title": "The Marco the Magi Paintings", "painting": "MagicArt-legrand.jpg"},
+    {"file": "early-paintings.mp4", "title": "The Early Paintings"},
 ]
 
 
