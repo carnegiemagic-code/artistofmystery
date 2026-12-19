@@ -22,7 +22,7 @@ EMAIL = "info@carnegiemagic.com"
 # Old title from the iWeb feed -> (clean title, size, note). Duplicates across the old albums are listed once.
 PAINTINGS = {
     "magic": [
-        ("MagicArt-hhpaint4.jpg", "Houdini, Purple", "24 x 30", ""),
+        ("MagicArt-hhpaint4.jpg", "Houdini, Purple", "24 x 30", "Not for sale"),
         ("MagicArt-IMG_0382.jpg", "Houdini in Chains", "16 x 20", ""),
         ("MagicArt-houdinistainedglass.jpg", "Houdini, Stained Glass", "16 x 20", ""),
         ("MagicArt-houdini-copy.jpg", "Houdini, Red", "22 x 28", ""),
@@ -147,13 +147,18 @@ def esc(s):
 
 def shown_note(note):
     # Dean, Dec 6 2026: sold or owned paintings say so plainly
-    return "(Private collection - not available)" if note == "Private collection" else note
+    if note == "Private collection":
+        return "(Private collection - not available)"
+    # Dean, Dec 19 2026: unsold originals he is holding back (gallery showing) are NOT "private collection"
+    if note == "Not for sale":
+        return "(Original not for sale)"
+    return note
 
 
 def card(i, item, gallery):
     src, title, size, note = item
     note = shown_note(note)
-    shown = f'<span class="pc">{esc(note)}</span>' if note.startswith("(Private collection") else esc(note)
+    shown = f'<span class="pc">{esc(note)}</span>' if note.startswith(("(Private collection", "(Original not for sale")) else esc(note)
     label = " &middot; ".join(x for x in [esc(size) + " in." if size else "", shown] if x)
     vid = next((v for v in VIDEOS if v.get("painting") == src), None)
     if vid:
