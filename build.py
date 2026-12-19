@@ -63,7 +63,7 @@ PAINTINGS = {
         ("MagicArt-Copperfield.jpg", "Copperfield", "22 x 28", "Private collection"),
         ("MagicArt-davec2.jpg", "Copperfield", "", "Not for sale"),
         ("MagicArt-photo1.jpg", "Lance Burton", "", "Private collection"),
-        ("MagicArt-lanceb.jpg", "Lance Burton, Blue", "", ""),
+        ("MagicArt-lanceb.jpg", "Lance Burton, Blue", "", "Not available"),
         ("MagicArt-pt.jpg", "Penn & Teller", "", "Private collection"),
         ("MagicArt-pt-2026.jpg", "P&T 2026 Update", "", ""),
         ("MagicArt-c-angel.jpg", "Criss Angel", "16 x 20", ""),
@@ -152,13 +152,15 @@ def shown_note(note):
     # Dean, Dec 19 2026: unsold originals he is holding back (gallery showing) are NOT "private collection"
     if note == "Not for sale":
         return "(Original not for sale)"
+    if note == "Not available":
+        return "(Not available)"
     return note
 
 
 def card(i, item, gallery):
     src, title, size, note = item
     note = shown_note(note)
-    shown = f'<span class="pc">{esc(note)}</span>' if note.startswith(("(Private collection", "(Original not for sale")) else esc(note)
+    shown = f'<span class="pc">{esc(note)}</span>' if note.startswith(("(Private collection", "(Original not for sale", "(Not available")) else esc(note)
     label = " &middot; ".join(x for x in [esc(size) + " in." if size else "", shown] if x)
     vid = next((v for v in VIDEOS if v.get("painting") == src), None)
     if vid:
